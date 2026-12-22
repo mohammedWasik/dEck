@@ -69,6 +69,7 @@ Typing `deck` again in another window moves dEck there. Typing it inside dEck it
 | `r` | Rename the selected row's window |
 | `End` | Close dEck and return your shell |
 | `Alt+o` or `Ctrl+Tab` | Flip focus between the list and the right pane |
+| `Alt+j` / `Alt+k` | Previous / next row from anywhere; the pane you land on keeps the keyboard |
 
 `Ctrl+Tab` needs your terminal to pass it through. Ghostty, for example, uses it for its own tabs by default, so add `keybind = ctrl+tab=unbind` to its config. `Alt+o` works everywhere.
 

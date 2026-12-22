@@ -3,6 +3,6 @@
 DECK_HOME=$(cd "$(dirname "$(readlink -f "$0")")" && pwd); export DECK_HOME
 cmd=${1:-open}; [ $# -gt 0 ] && shift
 case "$cmd" in
-  open|sidebar|list|select|swap|restore|heal|sync|jump|kill|new|close|refresh|rename) exec "$DECK_HOME/lib/$cmd.sh" "$@" ;;
+  open|sidebar|list|select|swap|restore|heal|sync|jump|kill|new|close|refresh|rename|step) exec "$DECK_HOME/lib/$cmd.sh" "$@" ;;
   *) echo "dEck — usage: deck            open the sidebar (starts tmux if needed)" >&2; exit 1 ;;
 esac
