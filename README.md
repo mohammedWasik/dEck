@@ -64,9 +64,9 @@ Typing `deck` again in another window moves dEck there. Typing it inside dEck it
 | click, `↑` / `↓` | Open that pane on the right |
 | `Enter` | Open it and move the keyboard focus to it |
 | `0`–`9` | Jump to the pane in that window number |
-| `n` | New shell (window in your home folder), list stays in front |
+| `Ctrl+n` | New shell (window in your home folder), list stays in front |
 | `Delete` | Close the selected plain shell (never a Claude session) |
-| `r` | Rename the selected row's window |
+| `Ctrl+r` | Rename the selected row's window |
 | `End` | Close dEck and return your shell |
 | `Alt+o` or `Ctrl+Tab` | Flip focus between the list and the right pane |
 | `Alt+j` / `Alt+k` | Previous / next row from anywhere; the pane you land on keeps the keyboard |

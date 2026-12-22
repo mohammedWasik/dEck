@@ -15,14 +15,14 @@ while true; do
     tmux set -g @deck_viewer "$v"
   fi
   "$D" list | fzf --ansi --delimiter='\t' --with-nth=5 --reverse --cycle --no-sort --no-input --wrap --wrap-sign="  " \
-    --header=$'Explorer\n ' --footer=$'n → new shell\ndel → kill shell\nr → rename window\nend → close dEck' \
+    --header=$'Explorer\n ' --footer=$'ctrl-n → new shell\ndel → kill shell\nctrl-r → rename window\nend → close dEck' \
     --bind="enter:execute-silent($D select {2})" \
     --bind="left-click:execute-silent($D select {2})" \
     --bind="up:up+execute-silent($D select {2} nofocus)" \
     --bind="down:down+execute-silent($D select {2} nofocus)" \
     "${jump[@]}" \
-    --bind="n:execute-silent($D new)+reload($D list)" \
-    --bind="r:execute($D rename {2})+reload-sync($D list)" \
+    --bind="ctrl-n:execute-silent($D new)+reload($D list)" \
+    --bind="ctrl-r:execute($D rename {2})+reload-sync($D list)" \
     --bind="delete:execute-silent($D kill {2} {4})+reload($D list)" \
     --bind="esc:ignore" --bind="end:execute-silent($D close)+abort" \
     --bind="f5:reload-sync($D list)" \

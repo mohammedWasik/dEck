@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Rename the tmux window that holds pane $1 (works for any program, not just Claude).
 pane=$1
+# one prompt at a time, and not again right after one (a paste must not stack prompts)
+dir=${XDG_RUNTIME_DIR:-/tmp}/deck-$(id -u); mkdir -p "$dir"
+exec 7>"$dir/rename.lock"; flock -n 7 || exit 0
 [ -n "$pane" ] || exit 0
 . "$DECK_HOME/lib/lib.sh"
 if [ "$pane" = "$shown" ]; then win=$(tmux display -p -t "$viewer" '#{window_id}'); else win=$(tmux display -p -t "$pane" '#{window_id}' 2>/dev/null); fi
