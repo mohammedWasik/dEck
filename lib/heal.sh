@@ -7,7 +7,7 @@ alive "$left" || exit 0
 if alive "$viewer"; then
   tmux join-pane -h -d -l 78% -s "$viewer" -t "$left"
 else
-  v=$(tmux split-window -h -d -l 78% -t "$left" -P -F '#{pane_id}' "printf '\n  Pick something on the left.\n'; exec sleep infinity")
+  v=$(tmux split-window -h -d -l 78% -t "$left" -P -F '#{pane_id}' "stty -echo -icanon; printf '\033[?25l\n  Pick something on the left.\n'; exec sleep infinity")
   tmux set -g @deck_viewer "$v"
 fi
 exit 0

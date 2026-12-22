@@ -11,7 +11,7 @@ while true; do
   v=$(tmux show -gqv @deck_viewer)
   if [ -z "$v" ] || [ "$(tmux display -p -t "$v" '#{pane_id}' 2>/dev/null)" != "$v" ]; then
     "$D" restore
-    v=$(tmux split-window -h -d -l 78% -t "$TMUX_PANE" -P -F '#{pane_id}' "printf '\n  Pick something on the left.\n'; exec sleep infinity")
+    v=$(tmux split-window -h -d -l 78% -t "$TMUX_PANE" -P -F '#{pane_id}' "stty -echo -icanon; printf '\033[?25l\n  Pick something on the left.\n'; exec sleep infinity")
     tmux set -g @deck_viewer "$v"
   fi
   "$D" list | fzf --ansi --delimiter='\t' --with-nth=5 --reverse --cycle --no-sort --no-input --wrap --wrap-sign="  " \
